@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVERDESIRE | THE ARCHIVE</title>
+    <meta name="description" content="OVERDESIRE Archive. Piezas de colecciones pasadas. Cantidades estrictamente limitadas.">
+    <link rel="icon" href="ICON.png">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="marquee"><div class="marquee-content"><span>⚡ ENVÍO GRATIS POR COMPRAS SUPERIORES A $150 ⚡ EL ARCHIVO ESTÁ ABIERTO ⚡ STOCK MUY LIMITADO ⚡</span></div></div>
+
+    <header>
+        <div class="container navbar">
+            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+            <div class="nav-left">
+                <a href="index.html">SHOP</a>
+                <a href="archive.html" style="text-decoration: underline;">ARCHIVE</a>
+            </div>
+            <div class="logo" onclick="window.location.href='index.html'">OVERDESIRE</div>
+            <div class="nav-right"><div class="cart-trigger" onclick="toggleCart()">CART [<span id="cart-count">0</span>]</div></div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="btn-close-menu" onclick="toggleMobileMenu()">✕</button>
+        <a href="index.html">SHOP</a>
+        <a href="archive.html">ARCHIVE</a>
+        <a href="#" onclick="toggleMobileMenu(); toggleCart()">BAG</a>
+    </div>
+
+    <main>
+        <!-- CABECERA ELEGANTE DEL ARCHIVE -->
+        <section class="archive-hero">
+            <div class="container">
+                <h1>THE ARCHIVE</h1>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE PRODUCTOS -->
+        <section class="products container">
+            <div class="product-grid" id="archive-list" style="margin-top: 2rem;"></div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter">
+            <div class="container">
+                <h2>ÚNETE AL ARCHIVO</h2>
+                <p>Recibe acceso anticipado al DROP 02 antes que nadie. No spam, solo streetwear.</p>
+                <div class="news-form">
+                    <input type="email" placeholder="TU EMAIL AQUÍ">
+                    <button onclick="alert('¡Suscrito al archivo!')">JOIN</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>OVERDESIRE</h4>
+                <p style="color: #666; font-size: 0.9rem;">Elevando los básicos. Diseñado para la calle, creado para durar.</p>
+            </div>
+            <div class="footer-col">
+                <h4>SOPORTE</h4>
+                <ul>
+                    <li><a onclick="event.preventDefault(); openModal('size-modal')">Guía de Tallas</a></li>
+                    <li><a onclick="event.preventDefault(); openModal('shipping-modal')">Envíos y Entregas</a></li>
+                    <li><a onclick="event.preventDefault(); openModal('returns-modal')">Cambios y Devoluciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SOCIAL</h4>
+                <ul>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">TikTok</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OVERDESIRE. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- OVERLAYS Y MODALES -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="modal-overlay" id="info-modal-overlay" onclick="closeAllModals()"></div>
+
+    <div class="info-modal" id="size-modal">
+        <div class="info-modal-header"><h2>SIZE GUIDE</h2><button class="btn-close" onclick="closeAllModals()">✕</button></div>
+        <table class="table-guide">
+            <tr><th>TALLA</th><th>ANCHO</th><th>LARGO</th></tr>
+            <tr><td>S</td><td>54 cm</td><td>70 cm</td></tr>
+            <tr><td>M</td><td>57 cm</td><td>73 cm</td></tr>
+            <tr><td>L</td><td>60 cmm</td><td>76 cm</td></tr>
+            <tr><td>XL</td><td>63 c</td><td>79 cm</td></tr>
+            <tr><td>XXL</td><td>66 cm</td><td>82 cm</td></tr>
+        </table>
+    </div>
+
+    <div class="info-modal" id="shipping-modal">
+        <div class="info-modal-header"><h2>ENVÍOS</h2><button class="btn-close" onclick="closeAllModals()">✕</button></div>
+        <div class="info-text-content">
+            <p>📦 <strong>ENVÍO ESTÁNDAR:</strong> 3 a 5 días hábiles. <br>Costo: $5.00 (Envío GRATIS en compras mayores a $150).</p>
+            <p>🚀 <strong>ENVÍO EXPRESS:</strong> 1 a 2 días hábiles. <br>Costo: $12.00.</p>
+            <p style="margin-top: 2rem; color: #666; font-size: 0.9rem;">* Una vez confirmado tu pago vía WhatsApp, te enviaremos el número de guía (tracking) para que sigas tu pedido.</p>
+        </div>
+    </div>
+
+    <div class="info-modal" id="returns-modal">
+        <div class="info-modal-header"><h2>DEVOLUCIONES</h2><button class="btn-close" onclick="closeAllModals()">✕</button></div>
+        <div class="info-text-content">
+            <p>🔄 Tienes <strong>14 días</strong> desde que recibes tu pedido para solicitar un cambio de talla.</p>
+            <p><strong>Condiciones obligatorias:</strong></p>
+            <ul>
+                <li>La prenda NO debe estar lavada ni usada.</li>
+                <li>Debe conservar sus etiquetas (Hangtags) originales.</li>
+                <li>Artículos de la sección "Archive/Sale" no tienen devolución de dinero, solo cambio sujeto a stock.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CARRITO LATERAL -->
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header"><h2>BAG</h2><button class="btn-close" onclick="toggleCart()">✕</button></div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-total"><span>TOTAL</span><span>$<span id="total-price">0.00</span></span></div>
+            <button class="btn-black" style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 2px;" onclick="sendToWhatsApp()">CHECKOUT WHATSAPP</button>
+            <div style="text-align: center; margin-top: 15px; color: #666; font-size: 0.8rem; font-weight: 900;">
+                <p style="margin-bottom: 5px;">MÉTODOS DE PAGO ACEPTADOS:</p>
+                <div style="display: flex; justify-content: center; gap: 10px; font-size: 1.5rem; color: var(--black);">
+                    <span>💳</span> <span>🏦</span> <span>📱</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <div class="whatsapp-float">
+        <span class="whatsapp-label">ESCRÍBENOS</span>
+        <a href="https://wa.me/573174899336?text=Hola!%20Quiero%20saber%20m%C3%A1s%20sobre%20OVRGLD%20%F0%9F%94%A5" target="_blank" rel="noopener">💬</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

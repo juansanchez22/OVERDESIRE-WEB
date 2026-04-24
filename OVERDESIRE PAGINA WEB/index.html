@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVERDESIRE</title>
+    
+    <meta name="description" content="OVERDESIRE. Elevando los básicos. Streetwear premium, Heavyweight Cotton. Descubre el Drop 01.">
+    <meta property="og:title" content="OVERDESIRE | LATEST DROP">
+    <meta property="og:description" content="100% Heavyweight Cotton. Cantidades muy limitadas. Entra al archivo.">
+    <meta property="og:image" content="https://images'''''''''''''''.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1200&q=80"> 
+    <meta property="og:type" content="website">
+    <link rel="icon" href="ICON.png">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="marquee"><div class="marquee-content"><span>DESIRE IS THE RAW MATERIAL. THE INSPIRATION, THE ATELIER</span></div></div>
+
+    <header>
+        <div class="container navbar">
+            <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+            <div class="nav-left">
+                <!-- Enlaces actualizados -->
+                <a href="index.html" style="text-decoration: underline;">SHOP</a>
+                <a href="archive.html">ARCHIVE</a>
+            </div>
+            <div class="logo" onclick="window.location.href='index.html'">OVERDESIRE</div>
+            <div class="nav-right"><div class="cart-trigger" onclick="toggleCart()">CART [<span id="cart-count">0</span>]</div></div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav">
+        <button class="btn-close-menu" onclick="toggleMobileMenu()">✕</button>
+        <!-- Enlaces actualizados -->
+        <a href="index.html">SHOP</a>
+        <a href="archive.html">ARCHIVE</a>
+        <a href="#" onclick="toggleMobileMenu(); toggleCart()">BAG</a>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>SEASON<br>OUTLINE</h1>
+                <div class="countdown" id="drop-countdown">
+                    <div class="time-box"><span id="cd-days">00</span><p>DAYS</p></div>
+                    <div class="separator">:</div>
+                    <div class="time-box"><span id="cd-hours">00</span><p>HRS</p></div>
+                    <div class="separator">:</div>
+                    <div class="time-box"><span id="cd-minutes">00</span><p>MIN</p></div>
+                    <div class="separator">:</div>
+                    <div class="time-box"><span id="cd-seconds">00</span><p>SEC</p></div>
+                </div>
+                <button class="btn-hero" onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">EXPLORAR DROP</button>
+            </div>
+        </section>
+
+        <section class="products container" id="shop">
+            <div class="section-header">
+    <h2>LATEST DROP</h2>
+    <p>100% HEAVYWEIGHT COTTON</p>
+    <div class="drop-tabs">
+        <button class="drop-tab active" onclick="showSection('men')">MEN</button>
+        <button class="drop-tab" onclick="showSection('women')">WOMEN</button>
+    </div>
+</div>
+<div class="product-grid" id="product-list"></div>
+<div class="product-grid" id="women-list" style="display:none; margin-top: 2rem;"></div>
+        </section>
+
+        <section class="newsletter">
+            <div class="container">
+                <h2>ÚNETE AL ARCHIVO</h2>
+                <p>Recibe acceso anticipado al DROP 02 antes que nadie. No spam, solo streetwear.</p>
+                <div class="news-form">
+                    <input type="email" placeholder="TU EMAIL AQUÍ">
+                    <button onclick="alert('¡Suscrito al archivo!')">JOIN</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>OVERDESIRE</h4>
+                <p style="color: #666; font-size: 0.9rem;">EL TALLER DONDE EL DESEO TOMA FORMA.</p>
+            </div>
+            <div class="footer-col">
+                <h4>SOPORTE</h4>
+                <ul>
+                    <li><a onclick="event.preventDefault(); openModal('size-modal')">Guía de Tallas</a></li>
+                    <li><a onclick="event.preventDefault(); openModal('shipping-modal')">Envíos y Entregas</a></li>
+                    <li><a onclick="event.preventDefault(); openModal('returns-modal')">Cambios y Devoluciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>SOCIAL</h4>
+                <ul>
+                    <li><a href="https://www.instagram.com/overdesire_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.tiktok.com/@leatelierdedesires?is_from_webapp=1&sender_device=pc" target="_blank">TikTok</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OVERDESIRE. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- OVERLAYS Y MODALES -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="modal-overlay" id="info-modal-overlay" onclick="closeAllModals()"></div>
+
+    <div class="info-modal" id="size-modal">
+  <div class="info-modal-header"><h2>SIZE GUIDE</h2><button class="btn-close" onclick="closeAllModals()">X</button></div>
+
+  <h4>CAMISETAS BOXY FIT</h4>
+  <table class="table-guide">
+    <tr><th>TALLA</th><th>ANCHO</th><th>LARGO</th><th>LARGO MANGA</th></tr>
+    <tr><td>S</td><td>63 cm</td><td>56 cm</td><td>26 cm</td></tr>
+    <tr><td>M</td><td>65 cm</td><td>59 cm</td><td>27 cm</td></tr>
+    <tr><td>L</td><td>67 cm</td><td>62 cm</td><td>28 cm</td></tr>
+    <tr><td>XL</td><td>69 cm</td><td>65 cm</td><td>29 cm</td></tr>
+  </table>
+
+  <h4>CAMISETAS OVERSIZE</h4>
+  <table class="table-guide">
+    <tr><th>TALLA</th><th>PECHO</th><th>LARGO</th><th>HOMBRO</th><th>MANGA</th></tr>
+    <tr><td>S</td><td>55 cm</td><td>71.5 cm</td><td>22 cm</td><td>21.5 cm</td></tr>
+    <tr><td>M</td><td>57 cm</td><td>73.5 cm</td><td>24 cm</td><td>22 cm</td></tr>
+    <tr><td>L</td><td>60 cm</td><td>76 cm</td><td>24.5 cm</td><td>22 cm</td></tr>
+    <tr><td>XL</td><td>62 cm</td><td>79 cm</td><td>25 cm</td><td>23 cm</td></tr>
+  </table>
+  </div>
+  <div class="info-modal" id="size-modal-women">
+  <div class="info-modal-header"><h2>SIZE GUIDE</h2><button class="btn-close" onclick="closeAllModals()">X</button></div>
+
+  <h4>CROP TOPS</h4>
+  <table class="table-guide">
+    <tr><th>TALLA</th><th>BUSTO</th><th>LARGO</th></tr>
+    <tr><td>XS</td><td>106 cm</td><td>36 cm</td></tr>
+    <tr><td>S</td><td>110 cm</td><td>38 cm</td></tr>
+    <tr><td>M</td><td>114 cm</td><td>40 cm</td></tr>
+    <tr><td>L</td><td>118 cm</td><td>42 cm</td></tr>
+  </table>
+</div>
+
+</div>
+
+    <div class="info-modal" id="shipping-modal">
+        <div class="info-modal-header"><h2>ENVÍOS</h2><button class="btn-close" onclick="closeAllModals()">✕</button></div>
+        <div class="info-text-content">
+            <p>📦 <strong>ENVÍO ESTÁNDAR:</strong> 3 a 5 días hábiles. <br>Costo: $5.00 (Envío GRATIS en compras mayores a $150).</p>
+            <p>🚀 <strong>ENVÍO EXPRESS:</strong> 1 a 2 días hábiles. <br>Costo: $12.00.</p>
+            <p style="margin-top: 2rem; color: #666; font-size: 0.9rem;">* Una vez confirmado tu pago vía WhatsApp, te enviaremos el número de guía (tracking) para que sigas tu pedido.</p>
+        </div>
+    </div>
+
+    <div class="info-modal" id="returns-modal">
+        <div class="info-modal-header"><h2>DEVOLUCIONES</h2><button class="btn-close" onclick="closeAllModals()">✕</button></div>
+        <div class="info-text-content">
+            <p>🔄 Tienes <strong>14 días</strong> desde que recibes tu pedido para solicitar un cambio de talla.</p>
+            <p><strong>Condiciones obligatorias:</strong></p>
+            <ul>
+                <li>La prenda NO debe estar lavada ni usada.</li>
+                <li>Debe conservar sus etiquetas (Hangtags) originales.</li>
+                <li>Artículos de la sección "Archive/Sale" no tienen devolución de dinero, solo cambio sujeto a stock.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CARRITO LATERAL -->
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header"><h2>BAG</h2><button class="btn-close" onclick="toggleCart()">✕</button></div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-total"><span>TOTAL</span><span>$<span id="total-price">0.00</span></span></div>
+            <button class="btn-black" style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 2px;" onclick="sendToWhatsApp()">CHECKOUT WHATSAPP</button>
+            <div style="text-align: center; margin-top: 15px; color: #666; font-size: 0.8rem; font-weight: 900;">
+                <p style="margin-bottom: 5px;">MÉTODOS DE PAGO ACEPTADOS:</p>
+                <div style="display: flex; justify-content: center; gap: 10px; font-size: 1.5rem; color: var(--black);">
+                    <span>💳</span> <span>🏦</span> <span>📱</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <div class="whatsapp-float">
+        <span class="whatsapp-label">ESCRÍBENOS</span>
+        <a href="https://wa.me/573174899336?text=Hola!%20Quiero%20saber%20m%C3%A1s%20sobre%20OVRGLD%20%F0%9F%94%A5" target="_blank" rel="noopener">💬</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
